@@ -1,0 +1,3264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>الحنجرة الذهبية | المسابقة لتلاوة القرآن الكريم</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="description" content="مسابقة صوت القلوب العالمية لتلاوة القرآن الكريم - منصة لاكتشاف أجمل الأصوات القرآنية">
+    <meta name="keywords" content="تلاوة قرآنية, أجمل الأصوات, مسابقة قرآنية, قرآن كريم, صوت القلوب">
+    <meta name="theme-color" content="#0D3B2A">
+    <meta name="author" content="مسابقة الحنجرة الذهبيه ">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600;700&family=Amiri:wght@400;700&family=El+Messiri:wght@400;500;600;700&family=Marhey:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+    /* ====== CSS RESET & VARIABLES ====== */
+    :root {
+        --primary: #0D3B2A;
+        --primary-light: #1A5C40;
+        --secondary: #145C44;
+        --accent: #D4A55B;
+        --accent-light: #E8D0A0;
+        --gold: #C9A95B;
+        --text: #F0F3F5;
+        --text-secondary: #A8B5C0;
+        --gradient: linear-gradient(135deg, #D4A55B 0%, #E8D0A0 100%);
+        --gradient-dark: linear-gradient(135deg, #0D3B2A 0%, #1A5C40 100%);
+        --gradient-gold: linear-gradient(135deg, #C9A95B 0%, #E8D0A0 100%);
+        --shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        --shadow-light: 0 10px 30px rgba(212, 165, 91, 0.2);
+        --shadow-hover: 0 25px 60px rgba(212, 165, 91, 0.3);
+        --transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        --transition-slow: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        --border-radius: 16px;
+        --card-radius: 24px;
+        --glass-bg: rgba(255, 255, 255, 0.08);
+        --glass-border: rgba(255, 255, 255, 0.12);
+        --error: #e74c3c;
+        --success: #27ae60;
+        --warning: #f39c12;
+        --info: #3498db;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+        scroll-behavior: smooth;
+        font-size: 16px;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        font-family: 'Reem Kufi', 'Marhey', sans-serif;
+        background: var(--primary);
+        color: var(--text);
+        line-height: 1.8;
+        overflow-x: hidden;
+        position: relative;
+        min-height: 100vh;
+        padding-top: 90px;
+        background: 
+            radial-gradient(circle at 15% 20%, rgba(212, 165, 91, 0.08) 0%, transparent 40%),
+            radial-gradient(circle at 85% 70%, rgba(26, 92, 64, 0.08) 0%, transparent 40%),
+            linear-gradient(135deg, #0D3B2A 0%, #0A291E 100%);
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ====== FLOATING BACKGROUND ELEMENTS ====== */
+    .floating-shapes {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: -2;
+        overflow: hidden;
+    }
+
+    .shape {
+        position: absolute;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(212, 165, 91, 0.05) 0%, transparent 70%);
+        animation: float 20s linear infinite;
+    }
+
+    .shape:nth-child(1) {
+        width: 300px;
+        height: 300px;
+        top: 10%;
+        left: 5%;
+        animation-delay: 0s;
+        animation-duration: 25s;
+    }
+
+    .shape:nth-child(2) {
+        width: 200px;
+        height: 200px;
+        top: 60%;
+        right: 10%;
+        animation-delay: -5s;
+        animation-duration: 20s;
+    }
+
+    .shape:nth-child(3) {
+        width: 150px;
+        height: 150px;
+        bottom: 20%;
+        left: 20%;
+        animation-delay: -10s;
+        animation-duration: 30s;
+    }
+
+    @keyframes float {
+        0% {
+            transform: translate(0, 0) rotate(0deg);
+        }
+        25% {
+            transform: translate(50px, -50px) rotate(90deg);
+        }
+        50% {
+            transform: translate(100px, 0) rotate(180deg);
+        }
+        75% {
+            transform: translate(50px, 50px) rotate(270deg);
+        }
+        100% {
+            transform: translate(0, 0) rotate(360deg);
+        }
+    }
+
+    /* ====== ISLAMIC PATTERN ====== */
+    .islamic-pattern {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: 
+            radial-gradient(circle at 30% 30%, rgba(212, 165, 91, 0.02) 0%, transparent 40%),
+            radial-gradient(circle at 70% 70%, rgba(26, 92, 64, 0.02) 0%, transparent 40%);
+        background-size: 100px 100px;
+        background-position: 0 0, 50px 50px;
+        opacity: 0.3;
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    /* ====== GLASS MORPHISM ====== */
+    .glass {
+        background: var(--glass-bg);
+        backdrop-filter: blur(20px) saturate(180%);
+        -webkit-backdrop-filter: blur(20px) saturate(180%);
+        border: 1px solid var(--glass-border);
+        border-radius: var(--border-radius);
+    }
+
+    /* ====== HEADER ====== */
+    header {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 1000;
+        padding: 1.2rem 0;
+        background: rgba(13, 59, 42, 0.95);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(212, 165, 91, 0.2);
+        transition: var(--transition);
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 2rem;
+    }
+
+    .nav-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 2rem;
+    }
+
+    /* ====== LOGO ====== */
+    .logo-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        text-decoration: none;
+        position: relative;
+    }
+
+    .logo-icon {
+        width: 60px;
+        height: 60px;
+        background: var(--gradient-gold);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        color: #000;
+        box-shadow: var(--shadow-light);
+        position: relative;
+        overflow: hidden;
+        transition: var(--transition);
+        flex-shrink: 0;
+    }
+
+    .logo-icon::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(45deg, 
+            transparent 30%, 
+            rgba(255,255,255,0.1) 50%, 
+            transparent 70%);
+        animation: shine 3s infinite linear;
+    }
+
+    @keyframes shine {
+        0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+        100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+    }
+
+    .logo-text {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .logo-text h1 {
+        font-family: 'El Messiri', sans-serif;
+        font-size: 2rem;
+        font-weight: 700;
+        background: var(--gradient);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        letter-spacing: -1px;
+        line-height: 1;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .logo-text span {
+        font-family: 'Marhey', cursive;
+        font-size: 0.9rem;
+        color: var(--accent-light);
+        opacity: 0.8;
+    }
+
+    /* ====== NAVIGATION ====== */
+    .nav-links {
+        display: flex;
+        gap: 0.5rem;
+        list-style: none;
+    }
+
+    .nav-link {
+        position: relative;
+        padding: 0.8rem 1.5rem;
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1.05rem;
+        border-radius: 50px;
+        transition: var(--transition);
+        overflow: hidden;
+        white-space: nowrap;
+    }
+
+    .nav-link::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--gradient);
+        opacity: 0;
+        transition: var(--transition);
+        z-index: -1;
+        border-radius: 50px;
+    }
+
+    .nav-link:hover {
+        color: #000;
+        transform: translateY(-2px);
+    }
+
+    .nav-link:hover::before {
+        opacity: 1;
+    }
+
+    .nav-link.active {
+        background: var(--gradient);
+        color: #000;
+        box-shadow: var(--shadow-light);
+    }
+
+    /* ====== MOBILE MENU BUTTON ====== */
+    .mobile-menu-btn {
+        display: none;
+        background: none;
+        border: none;
+        color: var(--text);
+        font-size: 1.5rem;
+        cursor: pointer;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: var(--glass-bg);
+        transition: var(--transition);
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .mobile-menu-btn:hover {
+        background: rgba(212, 165, 91, 0.2);
+        transform: rotate(90deg);
+    }
+
+    /* ====== HERO SECTION ====== */
+    .hero {
+        min-height: 90vh;
+        display: flex;
+        align-items: center;
+        position: relative;
+        padding: 6rem 0;
+        overflow: hidden;
+    }
+
+    .hero-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: 
+            radial-gradient(circle at 20% 50%, rgba(212, 165, 91, 0.1) 0%, transparent 50%),
+            radial-gradient(circle at 80% 20%, rgba(26, 92, 64, 0.08) 0%, transparent 50%);
+        z-index: -1;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        max-width: 900px;
+        margin: 0 auto;
+        width: 100%;
+    }
+
+    .hero-title {
+        font-family: 'El Messiri', sans-serif;
+        font-size: 4.2rem;
+        font-weight: 800;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        line-height: 1.2;
+        text-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero-subtitle {
+        font-size: 1.4rem;
+        color: var(--accent-light);
+        margin-bottom: 3rem;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+        opacity: 0.9;
+        line-height: 1.6;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    /* ====== CTA BUTTONS ====== */
+    .cta-buttons {
+        display: flex;
+        gap: 1.5rem;
+        justify-content: center;
+        margin-top: 3rem;
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        padding: 1.2rem 2.8rem;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        text-decoration: none;
+        transition: var(--transition);
+        border: none;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.8rem;
+        min-width: 220px;
+        position: relative;
+        overflow: hidden;
+        font-family: 'Reem Kufi', sans-serif;
+        letter-spacing: 0.5px;
+        transform-origin: center;
+        will-change: transform;
+    }
+
+    .btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(45deg, 
+            transparent 30%, 
+            rgba(255,255,255,0.2) 50%, 
+            transparent 70%);
+        transform: translateX(-100%);
+    }
+
+    .btn:hover::before {
+        animation: btn-shine 1s ease-out;
+    }
+
+    @keyframes btn-shine {
+        100% { transform: translateX(100%); }
+    }
+
+    .btn-primary {
+        background: var(--gradient);
+        color: #000;
+        box-shadow: 0 10px 30px rgba(212, 165, 91, 0.3);
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: 0 15px 40px rgba(212, 165, 91, 0.4);
+    }
+
+    .btn-secondary {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        color: var(--text);
+        border: 2px solid rgba(212, 165, 91, 0.3);
+    }
+
+    .btn-secondary:hover {
+        background: rgba(212, 165, 91, 0.1);
+        border-color: var(--accent);
+        transform: translateY(-3px);
+    }
+
+    /* ====== QURAN VERSE SECTION ====== */
+    .quran-section {
+        padding: 8rem 0;
+        position: relative;
+        background: linear-gradient(180deg, var(--primary) 0%, var(--primary-light) 100%);
+        clip-path: polygon(0 5%, 100% 0, 100% 95%, 0 100%);
+        margin: -5rem 0;
+    }
+
+    .quran-verse {
+        max-width: 900px;
+        margin: 0 auto;
+        text-align: center;
+        padding: 4rem 3rem;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: var(--card-radius);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(212, 165, 91, 0.15);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .quran-verse::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: var(--gradient);
+        animation: widthPulse 4s ease-in-out infinite;
+    }
+
+    @keyframes widthPulse {
+        0%, 100% { width: 100%; }
+        50% { width: 80%; }
+    }
+
+    .verse-text {
+        font-family: 'Amiri', serif;
+        font-size: 2.6rem;
+        color: var(--accent-light);
+        line-height: 1.8;
+        margin-bottom: 1.5rem;
+        position: relative;
+        z-index: 1;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .verse-reference {
+        font-family: 'Amiri', serif;
+        font-size: 1.4rem;
+        color: var(--accent);
+        font-style: italic;
+        text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    /* ====== FEATURES SECTION ====== */
+    .features {
+        padding: 8rem 0;
+        position: relative;
+        background: var(--primary-light);
+    }
+
+    .section-title {
+        font-family: 'El Messiri', sans-serif;
+        font-size: 3.2rem;
+        text-align: center;
+        margin-bottom: 4rem;
+        position: relative;
+        color: var(--accent-light);
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .section-title::after {
+        content: '';
+        position: absolute;
+        bottom: -15px;
+        right: 50%;
+        transform: translateX(50%);
+        width: 120px;
+        height: 4px;
+        background: var(--gradient);
+        border-radius: 2px;
+        animation: widthPulse 3s ease-in-out infinite;
+    }
+
+    .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2.5rem;
+        margin-top: 3rem;
+    }
+
+    .feature-card {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: var(--card-radius);
+        padding: 3rem;
+        border: 1px solid rgba(212, 165, 91, 0.1);
+        transition: var(--transition);
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+        backdrop-filter: blur(10px);
+        transform-origin: center;
+        will-change: transform;
+    }
+
+    .feature-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: var(--gradient);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.6s ease;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-15px) scale(1.02);
+        border-color: rgba(212, 165, 91, 0.3);
+        box-shadow: var(--shadow-hover);
+    }
+
+    .feature-card:hover::before {
+        transform: scaleX(1);
+    }
+
+    .feature-icon {
+        width: 80px;
+        height: 80px;
+        background: rgba(212, 165, 91, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        color: var(--accent);
+        margin-bottom: 1.5rem;
+        transition: var(--transition);
+        transform-origin: center;
+    }
+
+    .feature-card:hover .feature-icon {
+        background: var(--gradient);
+        color: #000;
+        transform: rotate(15deg) scale(1.1);
+    }
+
+    .feature-card h3 {
+        font-size: 1.7rem;
+        margin-bottom: 1.2rem;
+        color: var(--text);
+        font-family: 'El Messiri', sans-serif;
+        text-shadow: 0 1px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .feature-card p {
+        color: var(--text-secondary);
+        font-size: 1.1rem;
+        line-height: 1.7;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    /* ====== RULES SECTION ====== */
+    .rules {
+        padding: 8rem 0;
+        position: relative;
+        background: linear-gradient(180deg, var(--primary-light) 0%, var(--primary) 100%);
+        clip-path: polygon(0 5%, 100% 0, 100% 95%, 0 100%);
+        margin: -5rem 0;
+    }
+
+    .rules-container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .rules-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2.5rem;
+        margin-top: 3rem;
+    }
+
+    .rules-category {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: var(--card-radius);
+        padding: 3rem;
+        border: 1px solid rgba(212, 165, 91, 0.1);
+        transition: var(--transition);
+        backdrop-filter: blur(10px);
+        transform-origin: center;
+        will-change: transform;
+    }
+
+    .rules-category:hover {
+        transform: translateY(-10px);
+        border-color: rgba(212, 165, 91, 0.3);
+        box-shadow: var(--shadow);
+    }
+
+    .rules-category h3 {
+        color: var(--accent);
+        font-size: 1.6rem;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid rgba(212, 165, 91, 0.3);
+        font-family: 'El Messiri', sans-serif;
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        text-shadow: 0 1px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .rules-category h3::before {
+        content: '✦';
+        color: var(--accent);
+        font-size: 1.4rem;
+    }
+
+    .rules-list {
+        list-style: none;
+    }
+
+    .rules-list li {
+        padding: 1.2rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        position: relative;
+        padding-right: 2.5rem;
+        transition: var(--transition);
+        color: var(--text-secondary);
+    }
+
+    .rules-list li:hover {
+        padding-right: 3rem;
+        color: var(--text);
+    }
+
+    .rules-list li::before {
+        content: '✓';
+        position: absolute;
+        right: 0;
+        color: var(--accent);
+        font-size: 1.2rem;
+        transition: var(--transition);
+    }
+
+    .rules-list li:hover::before {
+        transform: scale(1.3);
+        color: var(--gold);
+    }
+
+    /* ====== FORM SECTION ====== */
+    .form-section {
+        padding: 8rem 0;
+        position: relative;
+        background: var(--primary);
+    }
+
+    .form-container {
+        max-width: 900px;
+        margin: 0 auto;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: var(--card-radius);
+        padding: 4rem;
+        border: 1px solid rgba(212, 165, 91, 0.15);
+        backdrop-filter: blur(20px);
+        box-shadow: var(--shadow);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .form-container::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: var(--gradient);
+    }
+
+    /* ====== FORM STYLES ====== */
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.8rem;
+        margin-bottom: 2rem;
+    }
+
+    .form-group {
+        margin-bottom: 2rem;
+        position: relative;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 0.8rem;
+        color: var(--accent-light);
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        font-family: 'El Messiri', sans-serif;
+        font-size: 1.1rem;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    .form-group label i {
+        color: var(--accent);
+        font-size: 1.2rem;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 1.2rem 1.5rem;
+        background: rgba(255, 255, 255, 0.08);
+        border: 2px solid rgba(255, 255, 255, 0.1);
+        border-radius: var(--border-radius);
+        color: var(--text);
+        font-family: 'Reem Kufi', sans-serif;
+        font-size: 1.1rem;
+        transition: var(--transition);
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+    }
+
+    select.form-control {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23D4A55B' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: left 1.5rem center;
+        background-size: 12px;
+        padding-left: 3rem;
+        cursor: pointer;
+    }
+
+    select.form-control option {
+        background-color: #0D3B2A;
+        color: var(--text);
+        padding: 1rem;
+        font-family: 'Reem Kufi', sans-serif;
+        font-size: 1.1rem;
+    }
+
+    select.form-control option:checked {
+        background-color: var(--accent);
+        color: #000;
+        font-weight: 600;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: var(--accent);
+        background: rgba(255, 255, 255, 0.12);
+        box-shadow: 0 0 0 3px rgba(212, 165, 91, 0.1);
+        transform: translateY(-2px);
+    }
+
+    /* ====== FILE UPLOAD ====== */
+    .file-upload-area {
+        border: 2px dashed rgba(212, 165, 91, 0.4);
+        border-radius: var(--border-radius);
+        padding: 3rem 2rem;
+        text-align: center;
+        cursor: pointer;
+        transition: var(--transition);
+        background: rgba(255, 255, 255, 0.02);
+        margin: 1.5rem 0;
+        position: relative;
+        overflow: hidden;
+        transform-origin: center;
+    }
+
+    .file-upload-area:hover {
+        border-color: var(--accent);
+        background: rgba(212, 165, 91, 0.05);
+        transform: translateY(-3px);
+    }
+
+    .file-upload-area.dragover {
+        border-color: var(--accent);
+        background: rgba(212, 165, 91, 0.1);
+        animation: pulse 0.5s ease-in-out;
+    }
+
+    @keyframes pulse {
+        0%, 100% { transform: translateY(-3px); }
+        50% { transform: translateY(-6px); }
+    }
+
+    .upload-icon {
+        font-size: 3.5rem;
+        color: var(--accent);
+        margin-bottom: 1.5rem;
+        display: block;
+        transition: var(--transition);
+    }
+
+    .file-upload-area:hover .upload-icon {
+        transform: translateY(-5px) scale(1.1);
+    }
+
+    /* ====== FILE PREVIEW ====== */
+    .file-preview-item {
+        background: rgba(255, 255, 255, 0.03);
+        padding: 1.5rem;
+        border-radius: var(--border-radius);
+        border: 1px solid rgba(212, 165, 91, 0.2);
+        margin-bottom: 1rem;
+        animation: fadeInUp 0.5s ease;
+    }
+
+    /* ====== PROGRESS BAR ====== */
+    .progress-container {
+        margin: 2.5rem 0;
+        display: none;
+    }
+
+    .progress-bar {
+        height: 8px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 4px;
+        overflow: hidden;
+        margin-bottom: 1rem;
+        position: relative;
+    }
+
+    .progress-fill {
+        height: 100%;
+        width: 0%;
+        background: var(--gradient);
+        border-radius: 4px;
+        transition: width 0.5s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .progress-fill::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(90deg, 
+            transparent, 
+            rgba(255, 255, 255, 0.3), 
+            transparent
+        );
+        animation: shimmer 2s infinite;
+    }
+
+    @keyframes shimmer {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(100%); }
+    }
+
+    /* ====== FOOTER ====== */
+    footer {
+        background: linear-gradient(180deg, var(--primary) 0%, #0A291E 100%);
+        padding: 5rem 0 2rem;
+        border-top: 1px solid rgba(212, 165, 91, 0.1);
+        position: relative;
+        clip-path: polygon(0 5%, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .footer-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 3rem;
+        margin-bottom: 3rem;
+    }
+
+    .footer-section h3 {
+        color: var(--accent);
+        margin-bottom: 1.5rem;
+        font-size: 1.6rem;
+        font-family: 'El Messiri', sans-serif;
+        position: relative;
+        display: inline-block;
+        text-shadow: 0 1px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .footer-section h3::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        right: 0;
+        width: 50px;
+        height: 2px;
+        background: var(--gradient);
+        transition: width 0.3s ease;
+    }
+
+    .footer-section:hover h3::after {
+        width: 100%;
+    }
+
+    .copyright {
+        text-align: center;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    /* ====== NEW ELEMENTS ====== */
+    .confirmation-container {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: var(--card-radius);
+        padding: 3rem;
+        text-align: center;
+        max-width: 600px;
+        margin: 2rem auto;
+        animation: fadeIn 0.8s ease;
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(212, 165, 91, 0.2);
+        box-shadow: var(--shadow);
+    }
+
+    .success-icon {
+        font-size: 4rem;
+        margin-bottom: 1.5rem;
+        animation: scaleUp 0.5s ease 0.2s both;
+    }
+
+    .confirmation-details {
+        background: rgba(212, 165, 91, 0.1);
+        padding: 1.5rem;
+        border-radius: var(--border-radius);
+        margin: 1.5rem 0;
+        text-align: right;
+        border-right: 3px solid var(--accent);
+    }
+
+    /* ====== RESPONSIVE DESIGN ====== */
+    @media (max-width: 1200px) {
+        .container {
+            padding: 0 1.5rem;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+        }
+        
+        .section-title {
+            font-size: 2.8rem;
+        }
+        
+        .form-container {
+            padding: 3rem;
+        }
+        
+        .feature-grid,
+        .rules-grid {
+            gap: 2rem;
+        }
+    }
+
+    @media (max-width: 992px) {
+        .hero-title {
+            font-size: 3rem;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+        }
+        
+        .verse-text {
+            font-size: 2.2rem;
+        }
+        
+        .feature-grid,
+        .rules-grid {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .feature-card,
+        .rules-category {
+            padding: 2.5rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        body {
+            padding-top: 80px;
+        }
+        
+        .hero-title {
+            font-size: 2.5rem;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+        }
+        
+        .section-title {
+            font-size: 2.2rem;
+        }
+        
+        .verse-text {
+            font-size: 1.9rem;
+        }
+        
+        .nav-links {
+            display: none;
+            position: fixed;
+            top: 80px;
+            right: -100%;
+            width: 300px;
+            height: calc(100vh - 80px);
+            background: rgba(13, 59, 42, 0.98);
+            backdrop-filter: blur(20px);
+            flex-direction: column;
+            padding: 2rem;
+            transition: 0.5s ease;
+            border-left: 1px solid rgba(212, 165, 91, 0.2);
+            z-index: 1000;
+        }
+        
+        .nav-links.active {
+            right: 0;
+        }
+        
+        .mobile-menu-btn {
+            display: flex;
+        }
+        
+        .form-container {
+            padding: 2rem;
+        }
+        
+        .cta-buttons {
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .btn {
+            width: 100%;
+            max-width: 300px;
+            min-height: 56px;
+        }
+        
+        .feature-grid,
+        .rules-grid {
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        
+        .hero {
+            padding: 4rem 0;
+            min-height: 80vh;
+        }
+        
+        .quran-section,
+        .features,
+        .rules,
+        .form-section {
+            padding: 6rem 0;
+        }
+        
+        .form-grid {
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        
+        .feature-card,
+        .rules-category {
+            padding: 2rem;
+        }
+        
+        .quran-verse {
+            padding: 3rem 1.5rem;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.7rem;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            font-size: 1.5rem;
+        }
+        
+        .file-upload-area {
+            padding: 2rem 1rem;
+        }
+        
+        .upload-icon {
+            font-size: 2.5rem;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .container {
+            padding: 0 1rem;
+        }
+        
+        .hero-title {
+            font-size: 2.2rem;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.1rem;
+            padding: 0 1rem;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            padding: 0 1rem;
+        }
+        
+        .verse-text {
+            font-size: 1.7rem;
+            line-height: 1.6;
+        }
+        
+        .verse-reference {
+            font-size: 1.2rem;
+        }
+        
+        .form-container {
+            padding: 1.5rem;
+        }
+        
+        .form-grid {
+            gap: 1rem;
+        }
+        
+        .feature-card,
+        .rules-category {
+            padding: 1.5rem;
+        }
+        
+        .quran-verse {
+            padding: 2rem 1rem;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.5rem;
+        }
+        
+        .logo-text span {
+            font-size: 0.8rem;
+        }
+        
+        .btn {
+            padding: 1rem 1.5rem;
+            font-size: 1rem;
+            min-width: auto;
+            min-height: 50px;
+        }
+        
+        .form-control {
+            padding: 1rem;
+            font-size: 1rem;
+        }
+        
+        select.form-control {
+            padding-left: 2.5rem;
+            background-position: left 1rem center;
+        }
+        
+        .footer-content {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        
+        footer {
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .file-upload-area {
+            padding: 1.5rem 1rem;
+        }
+    }
+
+    @media (max-width: 400px) {
+        .hero-title {
+            font-size: 2rem;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+        }
+        
+        .btn {
+            padding: 0.9rem 1.2rem;
+            font-size: 0.95rem;
+        }
+        
+        .feature-card,
+        .rules-category {
+            padding: 1.2rem;
+        }
+        
+        .feature-card h3,
+        .rules-category h3 {
+            font-size: 1.4rem;
+        }
+        
+        .nav-links {
+            width: 280px;
+        }
+        
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            font-size: 1.3rem;
+        }
+    }
+
+    /* ====== TOUCH OPTIMIZATIONS ====== */
+    @media (hover: none) and (pointer: coarse) {
+        .btn,
+        .nav-link,
+        .feature-card,
+        .rules-category,
+        .file-upload-area {
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .btn:active,
+        .nav-link:active {
+            transform: scale(0.98);
+        }
+        
+        .feature-card:active,
+        .rules-category:active {
+            transform: translateY(-5px);
+        }
+        
+        input,
+        select,
+        textarea {
+            font-size: 16px !important;
+        }
+        
+        .form-control:focus {
+            font-size: 16px !important;
+        }
+    }
+
+    /* ====== ANIMATIONS ====== */
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes scaleUp {
+        from { transform: scale(0.8); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+
+    /* ====== MESSAGE POPUP ====== */
+    .message-popup {
+        position: fixed;
+        top: 100px;
+        right: 20px;
+        z-index: 10000;
+        animation: slideInRight 0.5s ease forwards, fadeOut 0.5s ease 4.5s forwards;
+    }
+
+    @keyframes slideInRight {
+        from {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes fadeOut {
+        from {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        to {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+    }
+
+    /* ====== LOADING ====== */
+    .loading {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        border: 3px solid rgba(255,255,255,0.3);
+        border-radius: 50%;
+        border-top-color: var(--accent);
+        animation: spin 1s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+
+    /* ====== SUCCESS ANIMATION ====== */
+    .success-check {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: var(--gradient);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 2rem;
+        animation: checkPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes checkPop {
+        0% {
+            transform: scale(0);
+            opacity: 0;
+        }
+        70% {
+            transform: scale(1.2);
+        }
+        100% {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+
+    /* ====== SCROLLBAR ====== */
+    ::-webkit-scrollbar {
+        width: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: rgba(13, 59, 42, 0.8);
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: var(--gradient);
+        border-radius: 5px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(135deg, #D4A55B 0%, #E8D0A0 100%);
+    }
+
+    /* ====== SELECTION ====== */
+    ::selection {
+        background: rgba(212, 165, 91, 0.3);
+        color: var(--text);
+    }
+
+    /* ====== FOCUS VISIBLE ====== */
+    :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+    }
+
+    /* ====== PERFORMANCE OPTIMIZATIONS ====== */
+    .will-change {
+        will-change: transform, opacity;
+    }
+
+    /* ====== ACCESSIBILITY ====== */
+    .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+    
+    /* ====== FORM VALIDATION STYLES ====== */
+    .form-control.error {
+        border-color: var(--error);
+        background: rgba(231, 76, 60, 0.05);
+    }
+    
+    .form-control.success {
+        border-color: var(--success);
+        background: rgba(39, 174, 96, 0.05);
+    }
+    
+    .validation-message {
+        font-size: 0.9rem;
+        margin-top: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        animation: fadeInUp 0.3s ease;
+    }
+    
+    .validation-message.error {
+        color: var(--error);
+    }
+    
+    .validation-message.success {
+        color: var(--success);
+    }
+    
+    .validation-message.warning {
+        color: var(--warning);
+    }
+    
+    .validation-message.info {
+        color: var(--info);
+    }
+    </style>
+</head>
+
+<body>
+    <!-- Background Elements -->
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+    <div class="islamic-pattern"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="nav-container">
+                <a href="#" class="logo-wrapper">
+                    <div class="logo-icon">
+                        <i class="fas fa-quran"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>الحنجرة الذهبيه</h1>
+                        <span>مسابقة  للتلاوة</span>
+                    </div>
+                </a>
+
+                <nav>
+                    <ul class="nav-links" id="navLinks">
+                        <li><a href="#home" class="nav-link active">الرئيسية</a></li>
+                        <li><a href="#features" class="nav-link">المميزات</a></li>
+                        <li><a href="#rules" class="nav-link">الشروط</a></li>
+                        <li><a href="#submit" class="nav-link">شارك تلاوتك</a></li>
+                    </ul>
+                </nav>
+
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="فتح القائمة">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content" data-aos="fade-up" data-aos-delay="100">
+                <h1 class="hero-title">الحنجرة الذهبية</h1>
+                <p class="hero-subtitle">
+                    مسابقة  لاكتشاف أجمل الأصوات القرآنية. انطلق في رحلة الإبداع القرآني
+                    وشارك موهبتك في تلاوة كتاب الله.
+                </p>
+                
+                <div class="cta-buttons" data-aos="fade-up" data-aos-delay="300">
+                    <a href="#submit" class="btn btn-primary">
+                        <i class="fas fa-microphone-alt"></i>
+                        شارك الآن
+                    </a>
+                    <a href="#rules" class="btn btn-secondary">
+                        <i class="fas fa-book-open"></i>
+                        تعرف على الشروط
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quran Verse -->
+    <section class="quran-section">
+        <div class="container">
+            <div class="quran-verse" data-aos="fade-up">
+                <div class="verse-text">وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</div>
+                <div class="verse-reference">سورة المزمل - الآية 4</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">ماذا نقدم لك؟</h2>
+            <div class="feature-grid">
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3>تحكيم متخصص</h3>
+                    <p>تحكيم من قبل نخبة من القراء المتخصصين بشهادات إقراء معتمدة من الأزهر الشريف والمعاهد القرآنية العالمية</p>
+                </div>
+                
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3>شهادات معتمدة</h3>
+                    <p>شهادات تقدير ومشاركة معتمدة دولياً للجميع، بالإضافة إلى جوائز قيمة وتكريم للفائزين</p>
+                </div>
+                
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>خصوصية تامة</h3>
+                    <p>حماية كاملة لبياناتك وتلاواتك. لا نشارك أي معلومات مع طرف ثالث، ونحترم خصوصية الجميع</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rules -->
+    <section class="rules" id="rules">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">شروط المسابقة</h2>
+            <div class="rules-container">
+                <div class="rules-grid">
+                    <div class="rules-category" data-aos="fade-up" data-aos-delay="100">
+                        <h3>المشاركة</h3>
+                        <ul class="rules-list">
+                            <li>العمر من 12 سنة فما فوق</li>
+                            <li>مشاركة واحدة فقط لكل شخص</li>
+                            <li>التسجيل في فئة واحدة فقط</li>
+                            <li>الإلمام بأحكام التجويد الأساسية</li>
+                            <li>الالتزام بآداب التلاوة</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="rules-category" data-aos="fade-up" data-aos-delay="200">
+                        <h3>التسجيلات</h3>
+                        <ul class="rules-list">
+                            <li>صوت واضح بدون مؤثرات</li>
+                            <li>التلاوة من القرآن الكريم فقط</li>
+                            <li>صيغ الملفات: MP3, WAV, MP4</li>
+                            <li>المدة: 3-8 دقائق كحد أقصى</li>
+                            <li>تسجيل جديد للمسابقة</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="rules-category" data-aos="fade-up" data-aos-delay="300">
+                        <h3>التزامات</h3>
+                        <ul class="rules-list">
+                            <li>احترام قرارات المحكمين</li>
+                            <li>الالتزام بالمواعيد النهائية</li>
+                            <li>تأكيد صحة المعلومات</li>
+                            <li>عدم المشاركة في مسابقات منافسة</li>
+                            <li>حقوق النشر للجهة المنظمة</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form -->
+    <section class="form-section" id="submit">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">شارك تلاوتك</h2>
+            
+            <div class="form-container" data-aos="fade-up" data-aos-delay="100">
+                <form id="submissionForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="name">
+                                <i class="fas fa-user"></i>
+                                الاسم الثلاثي
+                            </label>
+                            <input type="text" id="name" class="form-control" placeholder="الاسم الكامل" required>
+                            <div id="nameValidation" class="validation-message"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="age">
+                                <i class="fas fa-calendar-alt"></i>
+                                العمر
+                            </label>
+                            <input type="number" id="age" class="form-control" placeholder="من 0 إلى 100" min="0" max="100" required>
+                            <div id="ageValidation" class="validation-message"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="country">
+                                <i class="fas fa-map-marker-alt"></i>
+                                الدولة
+                            </label>
+                            <input type="text" id="country" class="form-control" placeholder="البلد" required>
+                            <div id="countryValidation" class="validation-message"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">
+                                <i class="fas fa-phone"></i>
+                                رقم الهاتف
+                            </label>
+                            <input type="tel" id="phone" class="form-control" placeholder="مثال: +966501234567" required>
+                            <div id="phoneValidation" class="validation-message"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="teacherName">
+                                <i class="fas fa-user-tie"></i>
+                                اسم الشيخ (اختياري)
+                            </label>
+                            <input type="text" id="teacherName" class="form-control" placeholder="اسم الشيخ الذي تتلقى العلم عليه">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="hifzLevel">
+                                <i class="fas fa-book-quran"></i>
+                                كم جزء حافظ؟
+                            </label>
+                            <select id="hifzLevel" class="form-control">
+                                <option value="" selected>اختر مستوى الحفظ</option>
+                                <option value="none">غير حافظ</option>
+                                <option value="less5">أقل من 5 أجزاء</option>
+                                <option value="5-10">من 5 إلى 10 أجزاء</option>
+                                <option value="10-15">من 10 إلى 15 جزء</option>
+                                <option value="15-20">من 15 إلى 20 جزء</option>
+                                <option value="20-25">من 20 إلى 25 جزء</option>
+                                <option value="complete">حافظ كامل</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="educationType">
+                                <i class="fas fa-graduation-cap"></i>
+                                النوع التعليمي
+                            </label>
+                            <select id="educationType" class="form-control">
+                                <option value="" selected>اختر نوع التعليم</option>
+                                <option value="general">عام</option>
+                                <option value="azhar">أزهري</option>
+                                <option value="both">الجامعه</option>
+                                <option value="other">أخرى</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="category">
+                                <i class="fas fa-tags"></i>
+                                فئة المشاركة
+                            </label>
+                            <select id="category" class="form-control" required>
+                                <option value="" selected disabled>اختر الفئة المناسبة</option>
+                                <option value="tahdir">حدر (سرعة مع ضبط)</option>
+                                <option value="tartil">ترتيل (متوسط السرعة)</option>
+                                <option value="tajweed">تجويد (بطء مع أحكام)</option>
+                            </select>
+                            <div id="categoryValidation" class="validation-message"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="surah">
+                            <i class="fas fa-quran"></i>
+                            السورة / الآيات
+                        </label>
+                        <input type="text" id="surah" class="form-control" placeholder="مثال: سورة الرحمن من الآية ١ إلى ٢٠" required>
+                        <div id="surahValidation" class="validation-message"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <i class="fas fa-file-audio"></i>
+                            رفع ملف التلاوة
+                        </label>
+                        <div class="file-upload-area" id="fileUploadArea" role="button" aria-label="رفع ملف التلاوة">
+                            <div class="upload-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <h4>اسحب الملف هنا</h4>
+                            <p>أو انقر لاختيار ملف</p>
+                            <p style="font-size: 0.9rem; margin-top: 0.5rem; color: var(--text-secondary);">
+                                يدعم: MP3, WAV, M4A, MP4 (حتى 50 ميجابايت)
+                            </p>
+                            <input type="file" id="fileInput" style="display: none;" accept=".mp3,.wav,.m4a,.mp4,audio/*,video/*" required>
+                        </div>
+                        <div id="fileValidation" class="validation-message"></div>
+                        <div id="filePreview" style="margin-top: 1rem;"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="additionalInfo">
+                            <i class="fas fa-info-circle"></i>
+                            أي معلومات إضافية (اختياري)
+                        </label>
+                        <textarea id="additionalInfo" class="form-control" rows="3" placeholder="أي معلومات إضافية تريد إضافتها..." maxlength="500"></textarea>
+                        <div id="charCount" style="text-align: left; font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.5rem;">0/500</div>
+                    </div>
+                    
+                    <div class="form-group" style="margin: 2.5rem 0;">
+                        <label style="display: flex; align-items: flex-start; gap: 12px; cursor: pointer; padding: 1.5rem; background: rgba(212, 165, 91, 0.05); border-radius: var(--border-radius);">
+                            <input type="checkbox" id="terms" required style="margin-top: 3px;">
+                            <span>أقر بأن جميع المعلومات صحيحة، وأوافق على شروط المسابقة، وأتعهد بأن التلاوة مسجلة خصيصاً لهذا الغرض</span>
+                        </label>
+                        <div id="termsValidation" class="validation-message"></div>
+                    </div>
+                    
+                    <div id="progressContainer" style="display: none; margin: 2rem 0;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span id="progressText">جاري الرفع...</span>
+                            <span id="progressPercent">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                    </div>
+                    
+                    <button type="button" id="submitBtn" class="btn btn-primary" style="width: 100%; padding: 1.5rem; font-size: 1.2rem;">
+                        <span id="btnText">إرسال المشاركة</span>
+                        <span id="btnIcon">🎤</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h3>الحنجرة الذهبية</h3>
+                    <p style="color: var(--text-secondary); margin-top: 1rem; line-height: 1.7;">
+                        مبادرة قرآنية  تهدف إلى اكتشاف أجمل الأصوات القرآنية
+                        وتشجيع المواهب الواعدة،      
+                    </p>
+                </div>
+                
+                <div>
+                    <h3>روابط سريعة</h3>
+                    <ul style="list-style: none; margin-top: 1rem;">
+                        <li style="margin-bottom: 0.8rem;">
+                            <a href="#home" style="color: var(--text-secondary); text-decoration: none; transition: var(--transition); display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fas fa-home" style="color: var(--accent);"></i>
+                                الرئيسية
+                            </a>
+                        </li>
+                        <li style="margin-bottom: 0.8rem;">
+                            <a href="#features" style="color: var(--text-secondary); text-decoration: none; transition: var(--transition); display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fas fa-star" style="color: var(--accent);"></i>
+                                المميزات
+                            </a>
+                        </li>
+                        <li style="margin-bottom: 0.8rem;">
+                            <a href="#rules" style="color: var(--text-secondary); text-decoration: none; transition: var(--transition); display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fas fa-book" style="color: var(--accent);"></i>
+                                الشروط
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#submit" style="color: var(--text-secondary); text-decoration: none; transition: var(--transition); display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fas fa-microphone" style="color: var(--accent);"></i>
+                                المشاركة
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3>اتصل بنا</h3>
+                    <p style="color: var(--text-secondary); margin-top: 1rem; line-height: 1.7;">
+                        للاستفسارات أو المساعدة التقنية، يرجى التواصل عبر:
+                    </p>
+                    <div style="margin-top: 1rem;">
+                        <p style="color: var(--accent-light); margin-bottom: 0.5rem;">
+                            <i class="fas fa-envelope" style="color: var(--accent); margin-left: 0.5rem;"></i>
+                            info@sawt-alqulub.com
+                        </p>
+                        <p style="color: var(--accent-light);">
+                            <i class="fas fa-phone" style="color: var(--accent); margin-left: 0.5rem;"></i>
+                            +966 12 345 6789
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                © 2026 مسابقة "الحنجره الذهبية"  لتلاوة القرآن الكريم. جميع الحقوق محفوظة.
+            </div>
+        </div>
+    </footer>
+
+    <!-- AOS Animation -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- JavaScript -->
+    <script>
+    // ====== CONFIGURATION ======
+    const TELEGRAM_BOT_TOKEN = '8444385650:AAGDmPrkLIfkx9tU9aOfDGBlS80aL4LUmGM';
+    const TELEGRAM_CHAT_ID = '6705584493';
+    const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50MB
+    const MAX_TELEGRAM_FILE_SIZE = 20 * 1024 * 1024; // 20MB (حد تليجرام)
+    
+    // قائمة بأنواع الملفات المسموحة (بما في ذلك التعابير المنتظمة للأسماء)
+    const ALLOWED_FILE_TYPES = [
+        'audio/mpeg', 'audio/wav', 'audio/x-m4a', 'audio/mp3', 'audio/x-wav',
+        'video/mp4', 'video/mpeg', 'video/quicktime'
+    ];
+    
+    // التعابير المنتظمة لأسماء الملفات المسموحة
+    const ALLOWED_FILE_PATTERNS = [
+        /\.mp3$/i,
+        /\.wav$/i,
+        /\.m4a$/i,
+        /\.mp4$/i,
+        /\.mpeg$/i,
+        /\.mov$/i
+    ];
+
+    // ====== INITIALIZATION ======
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('🎵 Quran Competition Website Loaded');
+        
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100,
+            easing: 'ease-out-back'
+        });
+        
+        // Setup all components
+        setupFileUpload();
+        setupFormSubmission();
+        setupMobileMenu();
+        setupScrollAnimations();
+        setupCharacterCounter();
+        setupRealTimeValidation();
+        setupFormValidation();
+        
+        // Create floating particles
+        createFloatingParticles();
+        
+        // Test Telegram connection
+        testTelegramConnection();
+        
+        console.log('🚀 موقع صوت القلوب جاهز للعمل!');
+    });
+
+    // ====== REAL-TIME VALIDATION ======
+    function setupRealTimeValidation() {
+        // اسم
+        const nameInput = document.getElementById('name');
+        if (nameInput) {
+            nameInput.addEventListener('input', function() {
+                validateName(this.value);
+            });
+            nameInput.addEventListener('blur', function() {
+                validateName(this.value, true);
+            });
+        }
+        
+        // عمر
+        const ageInput = document.getElementById('age');
+        if (ageInput) {
+            ageInput.addEventListener('input', function() {
+                validateAge(this.value);
+            });
+            ageInput.addEventListener('blur', function() {
+                validateAge(this.value, true);
+            });
+        }
+        
+        // دولة
+        const countryInput = document.getElementById('country');
+        if (countryInput) {
+            countryInput.addEventListener('input', function() {
+                validateCountry(this.value);
+            });
+            countryInput.addEventListener('blur', function() {
+                validateCountry(this.value, true);
+            });
+        }
+        
+        // هاتف
+        const phoneInput = document.getElementById('phone');
+        if (phoneInput) {
+            phoneInput.addEventListener('input', function() {
+                validatePhone(this.value);
+            });
+            phoneInput.addEventListener('blur', function() {
+                validatePhone(this.value, true);
+            });
+        }
+        
+        // فئة
+        const categoryInput = document.getElementById('category');
+        if (categoryInput) {
+            categoryInput.addEventListener('change', function() {
+                validateCategory(this.value);
+            });
+        }
+        
+        // سورة
+        const surahInput = document.getElementById('surah');
+        if (surahInput) {
+            surahInput.addEventListener('input', function() {
+                validateSurah(this.value);
+            });
+            surahInput.addEventListener('blur', function() {
+                validateSurah(this.value, true);
+            });
+        }
+        
+        // ملف
+        const fileInput = document.getElementById('fileInput');
+        if (fileInput) {
+            fileInput.addEventListener('change', function() {
+                const file = this.files[0];
+                validateFile(file, true);
+            });
+        }
+        
+        // شروط
+        const termsInput = document.getElementById('terms');
+        if (termsInput) {
+            termsInput.addEventListener('change', function() {
+                validateTerms(this.checked);
+            });
+        }
+    }
+
+    function validateName(value, showError = false) {
+        const validation = document.getElementById('nameValidation');
+        const input = document.getElementById('name');
+        
+        if (!value.trim()) {
+            if (showError) {
+                showValidationMessage(validation, 'الرجاء إدخال الاسم', 'error');
+                input.classList.add('error');
+                input.classList.remove('success');
+            }
+            return false;
+        }
+        
+        if (value.trim().length < 3) {
+            showValidationMessage(validation, 'الاسم يجب أن يكون 3 أحرف على الأقل', 'error');
+            input.classList.add('error');
+            input.classList.remove('success');
+            return false;
+        }
+        
+        // تحقق من أن الاسم لا يحتوي على رموز غير مرغوبة
+        const invalidChars = /[*_+\-()\[\]{}|\\<>?\/]/;
+        if (invalidChars.test(value)) {
+            showValidationMessage(validation, 'الاسم لا يمكن أن يحتوي على رموز خاصة', 'error');
+            input.classList.add('error');
+            input.classList.remove('success');
+            return false;
+        }
+        
+        showValidationMessage(validation, '✓ الاسم صحيح', 'success');
+        input.classList.remove('error');
+        input.classList.add('success');
+        return true;
+    }
+
+    function validateAge(value, showError = false) {
+        const validation = document.getElementById('ageValidation');
+        const input = document.getElementById('age');
+        
+        if (!value.trim()) {
+            if (showError) {
+                showValidationMessage(validation, 'الرجاء إدخال العمر', 'error');
+                input.classList.add('error');
+                input.classList.remove('success');
+            }
+            return false;
+        }
+        
+        const ageNum = parseInt(value);
+        if (isNaN(ageNum) || ageNum < 12 || ageNum > 100) {
+            showValidationMessage(validation, 'العمر يجب أن يكون بين 12 و 100 سنة', 'error');
+            input.classList.add('error');
+            input.classList.remove('success');
+            return false;
+        }
+        
+        showValidationMessage(validation, '✓ العمر صحيح', 'success');
+        input.classList.remove('error');
+        input.classList.add('success');
+        return true;
+    }
+
+    function validateCountry(value, showError = false) {
+        const validation = document.getElementById('countryValidation');
+        const input = document.getElementById('country');
+        
+        if (!value.trim()) {
+            if (showError) {
+                showValidationMessage(validation, 'الرجاء إدخال الدولة', 'error');
+                input.classList.add('error');
+                input.classList.remove('success');
+            }
+            return false;
+        }
+        
+        if (value.trim().length < 2) {
+            showValidationMessage(validation, 'الدولة يجب أن تكون حرفين على الأقل', 'error');
+            input.classList.add('error');
+            input.classList.remove('success');
+            return false;
+        }
+        
+        showValidationMessage(validation, '✓ الدولة صحيحة', 'success');
+        input.classList.remove('error');
+        input.classList.add('success');
+        return true;
+    }
+
+    function validatePhone(value, showError = false) {
+        const validation = document.getElementById('phoneValidation');
+        const input = document.getElementById('phone');
+        
+        if (!value.trim()) {
+            if (showError) {
+                showValidationMessage(validation, 'الرجاء إدخال رقم الهاتف', 'error');
+                input.classList.add('error');
+                input.classList.remove('success');
+            }
+            return false;
+        }
+        
+        // تحقق مرن للأرقام الدولية
+        const phoneRegex = /^[\+]?[0-9\s\-\(\)\.]{10,15}$/;
+        const cleanPhone = value.replace(/[\s\-\(\)\.]/g, '');
+        
+        if (!phoneRegex.test(value) || cleanPhone.length < 10 || cleanPhone.length > 15) {
+            showValidationMessage(validation, 'الرجاء إدخال رقم هاتف صحيح (10-15 رقم)', 'error');
+            input.classList.add('error');
+            input.classList.remove('success');
+            return false;
+        }
+        
+        // تنسيق الرقم تلقائياً
+        let formattedPhone = cleanPhone;
+        if (!cleanPhone.startsWith('+')) {
+            formattedPhone = '+' + cleanPhone;
+            input.value = formattedPhone;
+        }
+        
+        showValidationMessage(validation, '✓ رقم الهاتف صحيح', 'success');
+        input.classList.remove('error');
+        input.classList.add('success');
+        return true;
+    }
+
+    function validateCategory(value) {
+        const validation = document.getElementById('categoryValidation');
+        const input = document.getElementById('category');
+        
+        if (!value) {
+            showValidationMessage(validation, 'الرجاء اختيار فئة المشاركة', 'error');
+            input.classList.add('error');
+            input.classList.remove('success');
+            return false;
+        }
+        
+        showValidationMessage(validation, '✓ تم اختيار الفئة', 'success');
+        input.classList.remove('error');
+        input.classList.add('success');
+        return true;
+    }
+
+    function validateSurah(value, showError = false) {
+        const validation = document.getElementById('surahValidation');
+        const input = document.getElementById('surah');
+        
+        if (!value.trim()) {
+            if (showError) {
+                showValidationMessage(validation, 'الرجاء تحديد السورة أو الآيات', 'error');
+                input.classList.add('error');
+                input.classList.remove('success');
+            }
+            return false;
+        }
+        
+        if (value.trim().length < 3) {
+            showValidationMessage(validation, 'السورة يجب أن تكون 3 أحرف على الأقل', 'error');
+            input.classList.add('error');
+            input.classList.remove('success');
+            return false;
+        }
+        
+        showValidationMessage(validation, '✓ السورة صحيحة', 'success');
+        input.classList.remove('error');
+        input.classList.add('success');
+        return true;
+    }
+
+    async function validateFile(file, showError = false) {
+        const validation = document.getElementById('fileValidation');
+        const fileUploadArea = document.getElementById('fileUploadArea');
+        
+        if (!file) {
+            if (showError) {
+                showValidationMessage(validation, 'الرجاء رفع ملف التلاوة', 'error');
+                fileUploadArea.style.borderColor = 'var(--error)';
+            }
+            return false;
+        }
+        
+        // التحقق من حجم الملف
+        if (file.size > MAX_FILE_SIZE) {
+            showValidationMessage(validation, `حجم الملف كبير جداً! الحد الأقصى ${formatFileSize(MAX_FILE_SIZE)}`, 'error');
+            fileUploadArea.style.borderColor = 'var(--error)';
+            return false;
+        }
+        
+        // التحقق من نوع الملف باستخدام multiple methods
+        let isValidType = false;
+        
+        // الطريقة 1: التحقق من MIME type
+        if (file.type) {
+            isValidType = ALLOWED_FILE_TYPES.some(type => file.type.includes(type.replace(/.*\//, '')));
+        }
+        
+        // الطريقة 2: التحقق من امتداد الملف
+        if (!isValidType) {
+            isValidType = ALLOWED_FILE_PATTERNS.some(pattern => pattern.test(file.name));
+        }
+        
+        // الطريقة 3: التحقق من أن الملف يحتوي على صوت/فيديو
+        if (!isValidType) {
+            // إذا كان الملف بدون امتداد واضح، نفحص محتواه
+            if (file.type.startsWith('audio/') || file.type.startsWith('video/')) {
+                isValidType = true;
+            }
+        }
+        
+        if (!isValidType) {
+            showValidationMessage(validation, 'نوع الملف غير مدعوم. يرجى رفع ملف صوتي (MP3, WAV, M4A) أو فيديو (MP4)', 'error');
+            fileUploadArea.style.borderColor = 'var(--error)';
+            return false;
+        }
+        
+        // إظهار معاينة الملف
+        const duration = await getMediaDuration(file);
+        showFilePreview(file, duration);
+        
+        showValidationMessage(validation, '✓ تم تحميل الملف بنجاح', 'success');
+        fileUploadArea.style.borderColor = 'var(--success)';
+        return true;
+    }
+
+    function validateTerms(checked) {
+        const validation = document.getElementById('termsValidation');
+        
+        if (!checked) {
+            showValidationMessage(validation, 'الرجاء الموافقة على الشروط والأحكام', 'error');
+            return false;
+        }
+        
+        showValidationMessage(validation, '✓ تمت الموافقة على الشروط', 'success');
+        return true;
+    }
+
+    function showValidationMessage(element, message, type = 'info') {
+        if (!element) return;
+        
+        element.innerHTML = `
+            <i class="fas fa-${type === 'error' ? 'exclamation-circle' : 
+                             type === 'success' ? 'check-circle' : 
+                             type === 'warning' ? 'exclamation-triangle' : 
+                             'info-circle'}"></i>
+            ${message}
+        `;
+        element.className = `validation-message ${type}`;
+    }
+
+    // ====== TELEGRAM FUNCTIONS ======
+    function escapeMarkdown(text) {
+        if (!text) return '';
+        return text.toString()
+            .replace(/_/g, '\\_')
+            .replace(/\*/g, '\\*')
+            .replace(/\[/g, '\\[')
+            .replace(/\]/g, '\\]')
+            .replace(/\(/g, '\\(')
+            .replace(/\)/g, '\\)')
+            .replace(/~/g, '\\~')
+            .replace(/`/g, '\\`')
+            .replace(/>/g, '\\>')
+            .replace(/#/g, '\\#')
+            .replace(/\+/g, '\\+')
+            .replace(/-/g, '\\-')
+            .replace(/=/g, '\\=')
+            .replace(/\|/g, '\\|')
+            .replace(/\{/g, '\\{')
+            .replace(/\}/g, '\\}')
+            .replace(/\./g, '\\.')
+            .replace(/!/g, '\\!');
+    }
+
+    async function sendToTelegram(formData, fileInfo = null) {
+        try {
+            // أولاً: إرسال الرسالة النصية
+            const message = createTelegramMessage(formData, fileInfo);
+            
+            const messageResponse = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    chat_id: TELEGRAM_CHAT_ID,
+                    text: message,
+                    parse_mode: 'Markdown',
+                    disable_web_page_preview: true
+                })
+            });
+
+            const messageResult = await messageResponse.json();
+            
+            if (!messageResult.ok) {
+                console.error('Telegram Message Error:', messageResult);
+                throw new Error(messageResult.description || 'فشل إرسال الرسالة');
+            }
+
+            // ثانياً: إرسال الملف إذا كان موجوداً وأصغر من الحد المسموح به
+            if (fileInfo && fileInfo.file && fileInfo.file.size <= MAX_TELEGRAM_FILE_SIZE) {
+                await sendFileToTelegram(fileInfo.file, messageResult.result.message_id);
+            } else if (fileInfo && fileInfo.file) {
+                console.warn('⚠️ الملف كبير جداً لإرساله عبر تليجرام:', fileInfo.file.size);
+                // إرسال رسالة إضافية لإعلام المستخدم بأن الملف كبير
+                await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        chat_id: TELEGRAM_CHAT_ID,
+                        text: `⚠️ *ملاحظة:* الملف ${fileInfo.name} كبير جداً (${fileInfo.size}) ولا يمكن إرساله عبر تليجرام. يرجى التواصل مع المشارك للحصول عليه.`,
+                        parse_mode: 'Markdown',
+                        reply_to_message_id: messageResult.result.message_id
+                    })
+                });
+            }
+
+            return { success: true, messageId: messageResult.result.message_id };
+            
+        } catch (error) {
+            console.error('❌ Telegram Error:', error);
+            return { success: false, error: error.message };
+        }
+    }
+
+    async function sendFileToTelegram(file, replyToMessageId = null) {
+        const formData = new FormData();
+        formData.append('chat_id', TELEGRAM_CHAT_ID);
+        formData.append('document', file);
+        formData.append('caption', `🎤 ملف التلاوة: ${file.name}`);
+
+        if (replyToMessageId) {
+            formData.append('reply_to_message_id', replyToMessageId);
+        }
+
+        try {
+            const response = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendDocument`, {
+                method: 'POST',
+                body: formData
+            });
+            
+            const result = await response.json();
+            
+            if (!result.ok) {
+                console.error('❌ فشل إرسال الملف:', result);
+            }
+            
+            return result;
+        } catch (error) {
+            console.error('❌ فشل إرسال الملف:', error);
+        }
+    }
+
+    function createTelegramMessage(formData, fileInfo) {
+        const escapedName = escapeMarkdown(formData.name);
+        const escapedAge = escapeMarkdown(formData.age);
+        const escapedCountry = escapeMarkdown(formData.country);
+        const escapedPhone = escapeMarkdown(formData.phone);
+        const escapedTeacher = escapeMarkdown(formData.teacherName || 'لم يذكر');
+        const escapedHifz = escapeMarkdown(formData.hifzLevel || 'لم يحدد');
+        const escapedEducation = escapeMarkdown(formData.educationType || 'لم يحدد');
+        const escapedCategory = escapeMarkdown(formData.category);
+        const escapedSurah = escapeMarkdown(formData.surah);
+        const escapedAdditional = escapeMarkdown(formData.additionalInfo || 'لا يوجد');
+        const escapedTimestamp = escapeMarkdown(formData.timestamp);
+        const participantId = generateParticipantId();
+        
+        return `
+🎤 *مشاركة جديدة في مسابقة "صوت القلوب"*
+━━━━━━━━━━━━━━━━━━━━
+👤 *معلومات المشارك:*
+• الاسم: ${escapedName}
+• العمر: ${escapedAge}
+• الدولة: ${escapedCountry}
+• الهاتف: ${escapedPhone}
+
+📚 *المعلومات التعليمية:*
+• اسم الشيخ: ${escapedTeacher}
+• مستوى الحفظ: ${escapedHifz}
+• النوع التعليمي: ${escapedEducation}
+
+📖 *تفاصيل التلاوة:*
+• الفئة: ${escapedCategory}
+• السورة: ${escapedSurah}
+• وقت المشاركة: ${escapedTimestamp}
+
+💬 *معلومات إضافية:*
+${escapedAdditional}
+
+📎 *معلومات الملف:*
+${fileInfo ? `
+• الاسم: ${escapeMarkdown(fileInfo.name)}
+• النوع: ${escapeMarkdown(fileInfo.type)}
+• الحجم: ${escapeMarkdown(fileInfo.size)}
+• المدة: ${escapeMarkdown(fileInfo.duration || 'غير معروف')} ثانية
+` : '• لم يتم رفع ملف'}
+
+━━━━━━━━━━━━━━━━━━━━
+🆔 *معرف المشاركة:* #${participantId}
+        `.trim();
+    }
+
+    async function testTelegramConnection() {
+        try {
+            const response = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/getMe`);
+            const result = await response.json();
+            
+            if (result.ok) {
+                console.log('✅ Telegram Bot Connected:', result.result.username);
+            } else {
+                console.warn('⚠️ Telegram Bot Connection Issue:', result.description);
+            }
+        } catch (error) {
+            console.error('❌ Telegram Connection Failed:', error);
+        }
+    }
+
+    // ====== FILE UPLOAD ======
+    function setupFileUpload() {
+        const fileUploadArea = document.getElementById('fileUploadArea');
+        const fileInput = document.getElementById('fileInput');
+        
+        if (!fileUploadArea || !fileInput) return;
+        
+        fileUploadArea.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', handleFileSelect);
+        
+        // Drag and drop events
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            fileUploadArea.addEventListener(eventName, preventDefaults, false);
+        });
+        
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+        
+        ['dragenter', 'dragover'].forEach(eventName => {
+            fileUploadArea.addEventListener(eventName, highlight, false);
+        });
+        
+        ['dragleave', 'drop'].forEach(eventName => {
+            fileUploadArea.addEventListener(eventName, unhighlight, false);
+        });
+        
+        function highlight() {
+            fileUploadArea.classList.add('dragover');
+        }
+        
+        function unhighlight() {
+            fileUploadArea.classList.remove('dragover');
+        }
+        
+        fileUploadArea.addEventListener('drop', handleDrop, false);
+        
+        function handleDrop(e) {
+            const files = e.dataTransfer.files;
+            if (files.length) {
+                fileInput.files = files;
+                handleFileSelect({ target: fileInput });
+            }
+        }
+    }
+
+    async function handleFileSelect(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        
+        // التحقق من الملف
+        const isValid = await validateFile(file, true);
+        
+        if (isValid) {
+            showMessage('✅ تم تحميل الملف بنجاح', 'success');
+        }
+    }
+
+    function showFilePreview(file, duration) {
+        const preview = document.getElementById('filePreview');
+        if (!preview) return;
+        
+        const isAudio = file.type.includes('audio') || file.name.match(/\.(mp3|wav|m4a|mpeg)$/i);
+        const fileType = isAudio ? 'ملف صوتي' : 'ملف فيديو';
+        const fileSize = formatFileSize(file.size);
+        const durationText = duration ? `${Math.floor(duration / 60)}:${(duration % 60).toString().padStart(2, '0')}` : 'غير معروف';
+        
+        preview.innerHTML = `
+            <div class="file-preview-item">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                    <div style="
+                        width: 50px;
+                        height: 50px;
+                        background: rgba(212,165,91,0.1);
+                        border-radius: 10px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-size: 1.5rem;
+                        color: var(--accent);
+                        flex-shrink: 0;
+                    ">
+                        ${isAudio ? '🎵' : '🎬'}
+                    </div>
+                    <div style="flex: 1; min-width: 0;">
+                        <div style="font-weight: bold; margin-bottom: 0.3rem; color: var(--accent-light); word-break: break-all;">${file.name}</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem;">
+                            ${fileType} • ${fileSize} • المدة: ${durationText}
+                        </div>
+                    </div>
+                </div>
+                <button onclick="removeFile()" style="
+                    background: rgba(231, 76, 60, 0.1);
+                    border: 1px solid rgba(231, 76, 60, 0.3);
+                    color: #e74c3c;
+                    border-radius: 8px;
+                    padding: 0.5rem 1rem;
+                    cursor: pointer;
+                    transition: var(--transition);
+                    font-size: 0.9rem;
+                    font-family: 'Reem Kufi', sans-serif;
+                    width: 100%;
+                " onmouseover="this.style.background='rgba(231,76,60,0.2)'" 
+                onmouseout="this.style.background='rgba(231,76,60,0.1)'">
+                    <i class="fas fa-times"></i> إزالة الملف
+                </button>
+            </div>
+        `;
+    }
+
+    function removeFile() {
+        const fileInput = document.getElementById('fileInput');
+        const preview = document.getElementById('filePreview');
+        const validation = document.getElementById('fileValidation');
+        const fileUploadArea = document.getElementById('fileUploadArea');
+        
+        if (fileInput) fileInput.value = '';
+        if (preview) preview.innerHTML = '';
+        if (validation) validation.innerHTML = '';
+        if (fileUploadArea) fileUploadArea.style.borderColor = '';
+        
+        showMessage('تمت إزالة الملف', 'success');
+    }
+
+    async function getMediaDuration(file) {
+        return new Promise((resolve) => {
+            if (!file.type.startsWith('audio/') && !file.type.startsWith('video/')) {
+                resolve(null);
+                return;
+            }
+            
+            const url = URL.createObjectURL(file);
+            const media = file.type.startsWith('audio/') ? 
+                new Audio() : 
+                document.createElement('video');
+            
+            media.src = url;
+            
+            media.onloadedmetadata = () => {
+                resolve(Math.floor(media.duration));
+                URL.revokeObjectURL(url);
+            };
+            
+            media.onerror = () => {
+                resolve(null);
+                URL.revokeObjectURL(url);
+            };
+            
+            setTimeout(() => {
+                resolve(null);
+                URL.revokeObjectURL(url);
+            }, 5000);
+        });
+    }
+
+    // ====== FORM VALIDATION ======
+    function setupFormValidation() {
+        const phoneInput = document.getElementById('phone');
+        if (phoneInput) {
+            phoneInput.addEventListener('input', formatPhoneNumber);
+        }
+    }
+
+    function formatPhoneNumber() {
+        const input = document.getElementById('phone');
+        let value = input.value.replace(/\D/g, '');
+        
+        if (value.length > 0 && !value.startsWith('+')) {
+            value = '+' + value;
+        }
+        
+        input.value = value;
+    }
+
+    // ====== FORM SUBMISSION ======
+    function setupFormSubmission() {
+        const submitBtn = document.getElementById('submitBtn');
+        if (!submitBtn) return;
+        
+        submitBtn.addEventListener('click', handleSubmit);
+        
+        // Auto-save form data
+        const formInputs = document.querySelectorAll('#submissionForm input, #submissionForm select, #submissionForm textarea');
+        formInputs.forEach(input => {
+            input.addEventListener('input', saveFormData);
+            input.addEventListener('change', saveFormData);
+        });
+        
+        // Load saved data
+        loadSavedData();
+    }
+
+    async function handleSubmit() {
+        // التحقق من جميع الحقول
+        const isValid = validateAllFields();
+        
+        if (!isValid) {
+            showMessage('❌ يرجى تصحيح الأخطاء في النموذج قبل الإرسال', 'error');
+            return;
+        }
+        
+        const submitBtn = document.getElementById('submitBtn');
+        const btnText = document.getElementById('btnText');
+        const btnIcon = document.getElementById('btnIcon');
+        const progressContainer = document.getElementById('progressContainer');
+        const progressFill = document.getElementById('progressFill');
+        const progressText = document.getElementById('progressText');
+        const progressPercent = document.getElementById('progressPercent');
+        
+        // تعطيل الزر وإظهار التقدم
+        submitBtn.disabled = true;
+        submitBtn.style.cursor = 'not-allowed';
+        btnText.textContent = 'جاري الإرسال...';
+        btnIcon.innerHTML = '<div class="loading"></div>';
+        progressContainer.style.display = 'block';
+        
+        try {
+            // جمع بيانات النموذج
+            const formData = {
+                name: document.getElementById('name').value.trim(),
+                age: document.getElementById('age').value,
+                country: document.getElementById('country').value.trim(),
+                phone: document.getElementById('phone').value.trim(),
+                teacherName: document.getElementById('teacherName').value.trim(),
+                hifzLevel: document.getElementById('hifzLevel').value,
+                educationType: document.getElementById('educationType').value,
+                category: document.getElementById('category').value,
+                surah: document.getElementById('surah').value.trim(),
+                additionalInfo: document.getElementById('additionalInfo').value.trim(),
+                timestamp: new Date().toLocaleString('ar-SA'),
+                participantId: generateParticipantId()
+            };
+            
+            // الحصول على معلومات الملف
+            const fileInput = document.getElementById('fileInput');
+            let fileInfo = null;
+            
+            if (fileInput.files.length > 0) {
+                const file = fileInput.files[0];
+                fileInfo = {
+                    name: file.name,
+                    size: formatFileSize(file.size),
+                    type: file.type.includes('audio') ? 'ملف صوتي' : 'ملف فيديو',
+                    file: file,
+                    duration: await getMediaDuration(file)
+                };
+            }
+            
+            // محاكاة تقدم الرفع
+            progressText.textContent = 'جاري إعداد البيانات...';
+            progressFill.style.width = '25%';
+            progressPercent.textContent = '25%';
+            
+            await simulateProgress(progressFill, progressPercent, progressText);
+            
+            // إرسال إلى تليجرام
+            progressText.textContent = 'جاري إرسال البيانات...';
+            progressFill.style.width = '60%';
+            progressPercent.textContent = '60%';
+            
+            const telegramResult = await sendToTelegram(formData, fileInfo);
+            
+            if (!telegramResult.success) {
+                throw new Error(`فشل إرسال البيانات: ${telegramResult.error}`);
+            }
+            
+            // إكمال التقدم
+            progressFill.style.width = '100%';
+            progressPercent.textContent = '100%';
+            progressText.textContent = 'تم الإرسال بنجاح!';
+            
+            // عرض رسالة النجاح
+            showSuccessMessage(formData);
+            
+            // إعادة تعيين النموذج بعد التأخير
+            setTimeout(() => {
+                resetForm();
+                progressContainer.style.display = 'none';
+                submitBtn.disabled = false;
+                submitBtn.style.cursor = 'pointer';
+                btnText.textContent = 'إرسال المشاركة';
+                btnIcon.textContent = '🎤';
+            }, 6000);
+            
+        } catch (error) {
+            console.error('❌ Submission Error:', error);
+            showMessage(`❌ حدث خطأ: ${error.message}`, 'error');
+            
+            // إعادة حالة الزر
+            progressContainer.style.display = 'none';
+            submitBtn.disabled = false;
+            submitBtn.style.cursor = 'pointer';
+            btnText.textContent = 'إرسال المشاركة';
+            btnIcon.textContent = '🎤';
+        }
+    }
+
+    function validateAllFields() {
+        let isValid = true;
+        
+        // التحقق من جميع الحقول
+        isValid = validateName(document.getElementById('name').value, true) && isValid;
+        isValid = validateAge(document.getElementById('age').value, true) && isValid;
+        isValid = validateCountry(document.getElementById('country').value, true) && isValid;
+        isValid = validatePhone(document.getElementById('phone').value, true) && isValid;
+        isValid = validateCategory(document.getElementById('category').value) && isValid;
+        isValid = validateSurah(document.getElementById('surah').value, true) && isValid;
+        
+        // التحقق من الملف
+        const fileInput = document.getElementById('fileInput');
+        if (fileInput.files.length === 0) {
+            showValidationMessage(document.getElementById('fileValidation'), 'الرجاء رفع ملف التلاوة', 'error');
+            const fileUploadArea = document.getElementById('fileUploadArea');
+            if (fileUploadArea) fileUploadArea.style.borderColor = 'var(--error)';
+            isValid = false;
+        } else {
+            const file = fileInput.files[0];
+            // التحقق الأساسي للملف
+            if (file.size > MAX_FILE_SIZE) {
+                showValidationMessage(document.getElementById('fileValidation'), `حجم الملف كبير جداً! الحد الأقصى ${formatFileSize(MAX_FILE_SIZE)}`, 'error');
+                isValid = false;
+            }
+        }
+        
+        // التحقق من الشروط
+        const termsChecked = document.getElementById('terms').checked;
+        if (!termsChecked) {
+            showValidationMessage(document.getElementById('termsValidation'), 'الرجاء الموافقة على الشروط والأحكام', 'error');
+            isValid = false;
+        } else {
+            showValidationMessage(document.getElementById('termsValidation'), '✓ تمت الموافقة على الشروط', 'success');
+        }
+        
+        return isValid;
+    }
+
+    async function simulateProgress(progressFill, progressPercent, progressText) {
+        return new Promise((resolve) => {
+            let progress = 25;
+            const interval = setInterval(() => {
+                progress += Math.random() * 5 + 2;
+                if (progress > 55) progress = 55;
+                
+                progressFill.style.width = progress + '%';
+                progressPercent.textContent = Math.round(progress) + '%';
+                
+                if (progress >= 55) {
+                    clearInterval(interval);
+                    setTimeout(resolve, 300);
+                }
+            }, 150);
+        });
+    }
+
+    function showSuccessMessage(formData) {
+        const overlay = document.createElement('div');
+        overlay.style.cssText = `
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(13, 59, 42, 0.97);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            animation: fadeIn 0.5s ease;
+            padding: 1rem;
+        `;
+        
+        overlay.innerHTML = `
+            <div style="
+                background: rgba(255,255,255,0.05);
+                backdrop-filter: blur(20px);
+                border: 1px solid rgba(212,165,91,0.3);
+                border-radius: var(--card-radius);
+                padding: 3rem 2rem;
+                max-width: 500px;
+                width: 100%;
+                text-align: center;
+                animation: scaleUp 0.5s ease 0.2s both;
+                opacity: 0;
+                transform: scale(0.8);
+                box-shadow: var(--shadow);
+            ">
+                <div class="success-check">
+                    <i class="fas fa-check" style="color: #000; font-size: 2rem;"></i>
+                </div>
+                
+                <h2 style="color: var(--accent); margin-bottom: 1.5rem; font-family: 'El Messiri', sans-serif; font-size: 2rem;">
+                    تم إرسال مشاركتك بنجاح! ✨
+                </h2>
+                
+                <div style="
+                    background: rgba(212, 165, 91, 0.1);
+                    padding: 1.5rem;
+                    border-radius: var(--border-radius);
+                    margin: 1.5rem 0;
+                    text-align: right;
+                    border-right: 3px solid var(--accent);
+                ">
+                    <p style="margin-bottom: 0.8rem; display: flex; justify-content: space-between;">
+                        <span style="color: var(--accent-light);">الاسم:</span>
+                        <span style="color: var(--text); font-weight: 600;">${formData.name}</span>
+                    </p>
+                    <p style="margin-bottom: 0.8rem; display: flex; justify-content: space-between;">
+                        <span style="color: var(--accent-light);">رقم الهاتف:</span>
+                        <span style="color: var(--text); font-weight: 600;">${formData.phone}</span>
+                    </p>
+                    <p style="display: flex; justify-content: space-between;">
+                        <span style="color: var(--accent-light);">رقم المشاركة:</span>
+                        <span style="color: var(--accent); font-weight: 700;">#${formData.participantId}</span>
+                    </p>
+                </div>
+                
+                <p style="color: var(--text-secondary); margin-bottom: 2rem; line-height: 1.6;">
+                    تم استلام مشاركتك بنجاح وسيتم مراجعتها من قبل لجنة التحكيم.
+                    سنتواصل معك عبر الهاتف للإعلان عن النتائج.
+                </p>
+                
+                <button onclick="this.parentElement.parentElement.remove()" class="btn btn-primary" style="width: 100%; padding: 1.2rem;">
+                    <i class="fas fa-check-circle"></i> تم
+                </button>
+            </div>
+        `;
+        
+        document.body.appendChild(overlay);
+        
+        setTimeout(() => {
+            if (overlay.parentNode) {
+                overlay.remove();
+            }
+        }, 10000);
+    }
+
+    // ====== DATA MANAGEMENT ======
+    function saveFormData() {
+        const formData = {
+            name: document.getElementById('name').value,
+            age: document.getElementById('age').value,
+            country: document.getElementById('country').value,
+            phone: document.getElementById('phone').value,
+            teacherName: document.getElementById('teacherName').value,
+            hifzLevel: document.getElementById('hifzLevel').value,
+            educationType: document.getElementById('educationType').value,
+            category: document.getElementById('category').value,
+            surah: document.getElementById('surah').value,
+            additionalInfo: document.getElementById('additionalInfo').value
+        };
+        
+        localStorage.setItem('quranFormData', JSON.stringify(formData));
+    }
+
+    function loadSavedData() {
+        const savedData = localStorage.getItem('quranFormData');
+        if (savedData) {
+            try {
+                const data = JSON.parse(savedData);
+                
+                if (data.name) document.getElementById('name').value = data.name;
+                if (data.age) document.getElementById('age').value = data.age;
+                if (data.country) document.getElementById('country').value = data.country;
+                if (data.phone) document.getElementById('phone').value = data.phone;
+                if (data.teacherName) document.getElementById('teacherName').value = data.teacherName;
+                if (data.hifzLevel) document.getElementById('hifzLevel').value = data.hifzLevel;
+                if (data.educationType) document.getElementById('educationType').value = data.educationType;
+                if (data.category) document.getElementById('category').value = data.category;
+                if (data.surah) document.getElementById('surah').value = data.surah;
+                if (data.additionalInfo) document.getElementById('additionalInfo').value = data.additionalInfo;
+                
+                // تفعيل التحقق للبيانات المحملة
+                if (data.name) validateName(data.name);
+                if (data.age) validateAge(data.age);
+                if (data.country) validateCountry(data.country);
+                if (data.phone) validatePhone(data.phone);
+                if (data.category) validateCategory(data.category);
+                if (data.surah) validateSurah(data.surah);
+                
+            } catch (error) {
+                console.error('❌ Load saved data failed:', error);
+            }
+        }
+    }
+
+    function resetForm() {
+        document.getElementById('submissionForm').reset();
+        removeFile();
+        localStorage.removeItem('quranFormData');
+        document.getElementById('charCount').textContent = '0/500';
+        
+        // إزالة رسائل التحقق
+        const validationMessages = document.querySelectorAll('.validation-message');
+        validationMessages.forEach(msg => msg.innerHTML = '');
+        
+        // إزالة أنماط الخطأ/النجاح
+        const formControls = document.querySelectorAll('.form-control');
+        formControls.forEach(control => {
+            control.classList.remove('error', 'success');
+        });
+        
+        // إعادة لون منطقة رفع الملف
+        const fileUploadArea = document.getElementById('fileUploadArea');
+        if (fileUploadArea) fileUploadArea.style.borderColor = '';
+        
+        showMessage('✅ تم إعادة تعيين النموذج', 'success');
+    }
+
+    // ====== CHARACTER COUNTER ======
+    function setupCharacterCounter() {
+        const textarea = document.getElementById('additionalInfo');
+        const charCount = document.getElementById('charCount');
+        
+        if (textarea && charCount) {
+            textarea.addEventListener('input', function() {
+                const length = this.value.length;
+                charCount.textContent = `${length}/500`;
+                
+                if (length > 500) {
+                    charCount.style.color = '#e74c3c';
+                    this.style.borderColor = '#e74c3c';
+                } else if (length > 400) {
+                    charCount.style.color = '#f39c12';
+                    this.style.borderColor = '#f39c12';
+                } else {
+                    charCount.style.color = 'var(--text-secondary)';
+                    this.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+                }
+            });
+        }
+    }
+
+    // ====== MOBILE MENU ======
+    function setupMobileMenu() {
+        const menuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        if (!menuBtn || !navLinks) return;
+        
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            menuBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+            menuBtn.setAttribute('aria-label', navLinks.classList.contains('active') ? 'إغلاق القائمة' : 'فتح القائمة');
+        });
+        
+        document.addEventListener('click', (e) => {
+            if (!menuBtn.contains(e.target) && !navLinks.contains(e.target)) {
+                navLinks.classList.remove('active');
+                menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                menuBtn.setAttribute('aria-label', 'فتح القائمة');
+            }
+        });
+        
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                menuBtn.setAttribute('aria-label', 'فتح القائمة');
+            });
+        });
+    }
+
+    // ====== SCROLL ANIMATIONS ======
+    function setupScrollAnimations() {
+        const header = document.querySelector('header');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.style.background = 'rgba(13, 59, 42, 0.96)';
+                header.style.backdropFilter = 'blur(25px)';
+                header.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.3)';
+                header.style.padding = '0.8rem 0';
+            } else {
+                header.style.background = 'rgba(13, 59, 42, 0.95)';
+                header.style.backdropFilter = 'blur(20px)';
+                header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.2)';
+                header.style.padding = '1.2rem 0';
+            }
+            
+            updateActiveNavLink();
+        });
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const headerHeight = document.querySelector('header').offsetHeight;
+                    const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    }
+
+    function updateActiveNavLink() {
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        let current = '';
+        const headerHeight = document.querySelector('header').offsetHeight;
+        const scrollPosition = window.scrollY + headerHeight + 100;
+        
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+            
+            if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                current = section.getAttribute('id');
+            }
+        });
+        
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${current}`) {
+                link.classList.add('active');
+            }
+        });
+    }
+
+    // ====== FLOATING PARTICLES ======
+    function createFloatingParticles() {
+        const symbols = ['۞', '﷽', '﴿', '﴾', '۩', '✿', '✦', '❁', '❂', '✪'];
+        
+        for (let i = 0; i < 15; i++) {
+            const particle = document.createElement('div');
+            particle.style.cssText = `
+                position: fixed;
+                font-size: ${Math.random() * 25 + 20}px;
+                color: rgba(212, 165, 91, ${Math.random() * 0.2 + 0.1});
+                z-index: -1;
+                pointer-events: none;
+                user-select: none;
+                top: ${Math.random() * 100}%;
+                left: ${Math.random() * 100}%;
+                animation: floatParticle ${Math.random() * 40 + 30}s linear infinite;
+                animation-delay: ${Math.random() * 10}s;
+                opacity: 0;
+                filter: drop-shadow(0 0 10px rgba(212, 165, 91, 0.3));
+            `;
+            
+            particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+            
+            document.body.appendChild(particle);
+        }
+        
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes floatParticle {
+                0% {
+                    transform: translateY(100vh) translateX(0) rotate(0deg);
+                    opacity: 0;
+                }
+                10% {
+                    opacity: 0.3;
+                }
+                90% {
+                    opacity: 0.3;
+                }
+                100% {
+                    transform: translateY(-100px) translateX(100px) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+
+    // ====== UTILITIES ======
+    function showMessage(text, type = 'info') {
+        const existingMessage = document.querySelector('.message-popup');
+        if (existingMessage) existingMessage.remove();
+        
+        const message = document.createElement('div');
+        message.className = 'message-popup';
+        message.innerHTML = `
+            <div style="
+                background: ${type === 'error' ? 'rgba(231, 76, 60, 0.95)' : 
+                          type === 'success' ? 'rgba(39, 174, 96, 0.95)' : 
+                          type === 'warning' ? 'rgba(243, 156, 18, 0.95)' : 
+                          'rgba(26, 92, 64, 0.95)'};
+                color: white;
+                padding: 1.2rem 1.8rem;
+                border-radius: var(--border-radius);
+                backdrop-filter: blur(10px);
+                box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+                max-width: 450px;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                border: 1px solid rgba(255,255,255,0.15);
+                animation: messagePop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            ">
+                <div style="
+                    width: 40px;
+                    height: 40px;
+                    border-radius: 50%;
+                    background: rgba(255,255,255,0.2);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 1.2rem;
+                ">
+                    <i class="fas ${type === 'error' ? 'fa-exclamation-circle' : 
+                                 type === 'success' ? 'fa-check-circle' : 
+                                 type === 'warning' ? 'fa-exclamation-triangle' : 
+                                 'fa-info-circle'}"></i>
+                </div>
+                <span style="flex: 1; font-weight: 500;">${text}</span>
+            </div>
+        `;
+        
+        document.body.appendChild(message);
+        
+        setTimeout(() => {
+            if (message.parentNode) {
+                message.style.animation = 'fadeOut 0.5s ease forwards';
+                setTimeout(() => {
+                    if (message.parentNode) message.remove();
+                }, 500);
+            }
+        }, 5000);
+    }
+
+    function formatFileSize(bytes) {
+        if (bytes === 0) return '0 بايت';
+        const k = 1024;
+        const sizes = ['بايت', 'كيلوبايت', 'ميجابايت', 'جيجابايت'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+
+    function generateParticipantId() {
+        return Date.now().toString(36) + Math.random().toString(36).substr(2, 5).toUpperCase();
+    }
+
+    // ====== ADDITIONAL CSS ANIMATIONS ======
+    const additionalStyles = document.createElement('style');
+    additionalStyles.textContent = `
+        @keyframes messagePop {
+            0% {
+                transform: scale(0.5) translateX(100px);
+                opacity: 0;
+            }
+            70% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        /* Touch optimizations for mobile */
+        @media (max-width: 768px) {
+            .btn,
+            .nav-link {
+                min-height: 44px;
+            }
+            
+            .form-control {
+                font-size: 16px;
+            }
+        }
+        
+        /* Performance optimizations */
+        .will-change-transform {
+            will-change: transform;
+        }
+        
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+        
+        /* File upload area success state */
+        .file-upload-area.success {
+            border-color: var(--success);
+            background: rgba(39, 174, 96, 0.05);
+        }
+        
+        /* File upload area error state */
+        .file-upload-area.error {
+            border-color: var(--error);
+            background: rgba(231, 76, 60, 0.05);
+        }
+    `;
+    document.head.appendChild(additionalStyles);
+    </script>
+</body>
+</html>
